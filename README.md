@@ -14,3 +14,10 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ... 121 name, animal wallet bmj"gmail password 121 simp
 -->
+Electric is Rabbit
+77341715 R
+76841481 F
+75020070 A
+67774727 G
+77660069 D
+71088587 R
