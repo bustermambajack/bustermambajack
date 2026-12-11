@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071e32">
+<meta name="description" content="An independent Manchester City fan hub — first-team squad, fixtures, results and matchday updates for the 2026/27 season.">
+<title>Cityzens — Manchester City Fan Hub</title>
+<style>
+:root{--navy:#061a2a;--navy2:#0a2941;--sky:#79c8f2;--sky2:#b8e5fb;--white:#f5fbff;--muted:#9db4c5;--line:rgba(185,224,246,.16);--gold:#e9c66d;--panel:rgba(11,43,66,.82)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.topline{background:#031321;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9bb7cb}.topline .wrap{display:flex;justify-content:space-between;padding:10px 0}
+header{position:sticky;top:0;z-index:20;background:rgba(5,24,39,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em;font-size:15px}.crest{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--sky);color:var(--sky);font-size:11px;font-weight:900;letter-spacing:-.04em;position:relative}.crest:before{content:"";position:absolute;inset:4px;border:1px solid rgba(121,200,242,.45);border-radius:50%}.brand small{display:block;color:var(--sky);font-size:9px;letter-spacing:.2em;margin-top:2px}
+.navlinks{display:flex;gap:27px;color:#c2d4e0;font-size:13px}.navlinks a:hover{color:var(--sky)}.navcta{padding:11px 16px;background:var(--sky);color:#052038;border-radius:3px;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:8px 11px;border-radius:3px}
+.hero{position:relative;min-height:570px;display:flex;align-items:end;overflow:hidden;background:#0b2b42}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,18,30,.96) 0%,rgba(4,24,39,.78) 42%,rgba(4,24,39,.1) 100%),linear-gradient(0deg,rgba(4,19,32,.75),transparent 55%),url("https://www.mancity.com/meta/media/bgkh3j4p/teamphoto.jpg?width=1620") center 34%/cover no-repeat;transform:scale(1.015)}
+.hero:after{content:"CITY";position:absolute;right:-2vw;top:20px;font-size:clamp(160px,29vw,390px);font-weight:1000;line-height:1;color:rgba(210,239,255,.055);letter-spacing:-.1em;pointer-events:none}
+.hero-content{position:relative;z-index:1;padding:80px 0 62px;max-width:700px}.kicker{color:var(--sky);font-size:11px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:10px}.kicker:before{content:"";width:30px;height:2px;background:var(--sky)}
+h1{font-size:clamp(50px,8vw,94px);line-height:.91;letter-spacing:-.07em;text-transform:uppercase;margin:20px 0 22px;font-weight:1000}h1 span{color:var(--sky)}
+.hero p{max-width:510px;font-size:16px;line-height:1.7;color:#d0e0eb;margin:0 0 28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{padding:14px 20px;border-radius:3px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;display:inline-flex;align-items:center;gap:10px}.btn.primary{background:var(--sky);color:#05243c}.btn.ghost{border:1px solid rgba(220,242,255,.45);color:white;background:rgba(4,21,35,.22)}
+.hero-meta{position:absolute;right:0;bottom:30px;z-index:2;writing-mode:vertical-rl;color:rgba(235,248,255,.68);font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.section{padding:74px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}.eyebrow{font-size:10px;color:var(--sky);letter-spacing:.2em;text-transform:uppercase;font-weight:900}.section h2{font-size:clamp(30px,4vw,47px);line-height:1;letter-spacing:-.055em;text-transform:uppercase;margin:9px 0 0}.section-head p{color:var(--muted);max-width:350px;font-size:13px;line-height:1.65;margin:0}
+.match-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.match-card{background:linear-gradient(145deg,#c2e9fb,#78c5ec);color:#08233a;padding:28px;border-radius:4px;position:relative;overflow:hidden;min-height:255px}
+.match-card:after{content:"CITY";position:absolute;right:-12px;bottom:-40px;font-size:150px;font-weight:1000;color:rgba(6,32,53,.07);letter-spacing:-.1em}
+.match-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.match-pill{border:1px solid rgba(6,32,53,.35);padding:6px 9px;border-radius:30px}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:35px 0 24px;position:relative;z-index:1}.team{text-align:center}.team-mark{width:63px;height:63px;border-radius:50%;background:#effaff;color:#0b304b;margin:0 auto 10px;display:grid;place-items:center;font-size:13px;font-weight:1000;box-shadow:0 6px 18px rgba(5,34,53,.12)}.team-name{font-weight:950;font-size:15px;text-transform:uppercase;letter-spacing:.04em}.vs{font-size:12px;font-weight:900;letter-spacing:.2em;color:rgba(5,35,55,.6)}.kickoff{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid rgba(7,37,57,.23);padding-top:14px;font-size:12px;font-weight:800;position:relative;z-index:1}
+.side-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:25px;display:flex;flex-direction:column;justify-content:space-between}.side-card .big{font-size:62px;font-weight:1000;letter-spacing:-.08em;line-height:1;color:var(--sky)}.side-card .rank{font-size:13px;color:#d8e8f3}.side-card .rank strong{color:white}.side-foot{border-top:1px solid var(--line);padding-top:16px;margin-top:24px;color:var(--muted);font-size:11px;line-height:1.7}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.result{background:#09243a;border:1px solid var(--line);padding:17px;border-radius:3px}.result small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.result .score{font-size:25px;font-weight:950;letter-spacing:-.04em;margin:10px 0 4px}.result .opponent{font-size:12px;color:#d1e0e9}
+.squad-section{background:#081f32;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:transparent;color:#aec5d5;border:1px solid var(--line);padding:9px 13px;border-radius:2px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.tab.active,.tab:hover{background:var(--sky);color:#08233a;border-color:var(--sky)}
+.player-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.player{min-height:130px;background:linear-gradient(145deg,#103550,#09243a);border:1px solid rgba(164,218,246,.12);padding:17px;position:relative;overflow:hidden}.player:after{content:attr(data-number);position:absolute;right:8px;bottom:-20px;font-size:88px;font-weight:1000;color:rgba(177,226,251,.07);letter-spacing:-.1em}.player .pos{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);font-weight:900}.player h3{font-size:15px;margin:14px 0 4px;position:relative;z-index:1}.player small{font-size:10px;color:var(--muted);position:relative;z-index:1}.squad-note{font-size:11px;color:var(--muted);margin-top:17px}
+.news-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:15px}.news-card{background:#0a2941;border:1px solid var(--line);min-height:230px;padding:22px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden}.news-card.feature{min-height:310px;background:linear-gradient(0deg,rgba(3,18,30,.96),rgba(4,28,45,.14)),url("https://www.mancity.com/meta/media/bgkh3j4p/teamphoto.jpg?width=1620") center/cover}.news-card:not(.feature):before{content:"MCFC";position:absolute;right:-10px;top:20px;font-size:76px;letter-spacing:-.09em;font-weight:1000;color:rgba(150,213,244,.07)}.news-card .type{color:var(--sky);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:900}.news-card h3{font-size:20px;line-height:1.15;letter-spacing:-.03em;margin:10px 0;max-width:360px}.news-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.news-card a{margin-top:18px;color:var(--sky);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.about{background:#c2e9fb;color:#08243b}.about .eyebrow{color:#155d87}.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.about h2{font-size:clamp(34px,5vw,58px)}.about p{font-size:14px;line-height:1.8;color:#244b63}.statline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat{border-top:2px solid rgba(8,36,59,.35);padding-top:12px}.stat strong{display:block;font-size:26px;font-weight:1000;letter-spacing:-.06em}.stat span{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#40637a}
+footer{padding:27px 0;background:#031321;color:#8da7b9;font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.foot-brand{font-weight:950;letter-spacing:.14em;color:#eaf7ff}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a:hover{color:var(--sky)}.disclaimer{margin-top:16px;color:#607f95;line-height:1.6;max-width:800px}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#061a2a;padding:20px 24px;border-bottom:1px solid var(--line);flex-direction:column}.navlinks.open{display:flex}.menu{display:block}.navcta{display:none}.match-layout{grid-template-columns:1fr}.player-grid{grid-template-columns:repeat(3,1fr)}.news-grid{grid-template-columns:1fr 1fr}.news-card.feature{grid-column:1/-1}.about-layout{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1180px)}.topline .wrap span:last-child{display:none}.nav{height:66px}.navlinks{top:66px}.hero{min-height:570px}.hero:before{background:linear-gradient(90deg,rgba(3,18,30,.9),rgba(4,24,39,.48)),linear-gradient(0deg,rgba(4,19,32,.85),transparent 65%),url("https://www.mancity.com/meta/media/bgkh3j4p/teamphoto.jpg?width=1620") 58% center/cover no-repeat}.hero-content{padding:75px 0 52px}.hero-meta{display:none}.section{padding:54px 0}.section-head{align-items:flex-start;flex-direction:column}.section-head p{max-width:none}.teams{gap:8px}.team-mark{width:52px;height:52px}.team-name{font-size:12px}.match-card{padding:19px}.results{grid-template-columns:1fr}.player-grid{grid-template-columns:repeat(2,1fr)}.news-grid{grid-template-columns:1fr}.news-card.feature{grid-column:auto}.about-layout{gap:18px}.statline{gap:7px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span>Independent supporter project · Manchester, England</span><span>2026 / 27 season · Come on City</span></div></div>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home"><span class="crest">MCFC</span><span>CITYZENS<small>MANCHESTER IS BLUE</small></span></a>
+  <nav class="navlinks" id="navlinks"><a href="#matchday">MATCHDAY</a><a href="#squad">THE SQUAD</a><a href="#latest">LATEST</a><a href="#club">THE CLUB</a></nav>
+  <a class="navcta" href="https://www.mancity.com/fixtures/mens" target="_blank" rel="noreferrer">Fixtures ↗</a>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">MENU ☰</button>
+ </div>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="wrap hero-content">
+  <div class="kicker">The blue side of Manchester</div>
+  <h1>THIS IS<br><span>OUR CITY.</span></h1>
+  <p>Matchday energy. The players. The moments. A fan-made home for following Manchester City through the 2026/27 season.</p>
+  <div class="hero-actions"><a class="btn primary" href="#matchday">Next match <span>→</span></a><a class="btn ghost" href="#squad">Meet the squad</a></div>
+ </div>
+ <div class="hero-meta">Est. 1880 · Manchester · England</div>
+</section>
+<section class="section" id="matchday">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">The next ninety minutes</div><h2>Matchday centre</h2></div><p>One club. One city. One more game. The latest confirmed fixture details are shown below.</p></div>
+  <div class="match-layout">
+   <article class="match-card">
+    <div class="match-top"><span>Premier League · Matchweek 16</span><span class="match-pill">NEXT FIXTURE</span></div>
+    <div class="teams">
+     <div class="team"><div class="team-mark">CITY</div><div class="team-name">Manchester City</div></div><div class="vs">VS</div>
+     <div class="team"><div class="team-mark">CHE</div><div class="team-name">Chelsea</div></div>
+    </div>
+    <div class="kickoff"><span>Saturday 12 December 2026</span><span>17:30 GMT · 13:30 Bolivia</span></div>
+   </article>
+   <aside class="side-card">
+    <div><div class="eyebrow">Premier League table</div><div class="big">02<span style="font-size:24px">ND</span></div><div class="rank"><strong>Manchester City</strong> · 27 points after 14 matches</div></div>
+    <div class="side-foot">Arsenal lead on 31 points. Table last updated 9 December 2026. <a href="https://www.mancity.com/tables/mens" target="_blank" rel="noreferrer" style="color:var(--sky)">Official table ↗</a></div>
+   </aside>
+  </div>
+  <div class="results">
+   <div class="result"><small>8 December · Champions League</small><div class="score">Barcelona 2–1 City</div><div class="opponent">Latest result</div></div>
+   <div class="result"><small>5 December · Premier League</small><div class="score">Brentford 1–1 City</div><div class="opponent">Away at Brentford</div></div>
+   <div class="result"><small>2 December · Premier League</small><div class="score">City 2–0 Leeds</div><div class="opponent">Three points at home</div></div>
+  </div>
+ </div>
+</section>
+<section class="section squad-section" id="squad">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">The 2026 / 27 first team</div><h2>Our players</h2></div><p>Explore the senior men's squad by position. Squad list follows the club's official player page.</p></div>
+  <div class="tabs" role="tablist" aria-label="Filter players">
+   <button class="tab active" data-filter="All" role="tab" aria-selected="true">All players</button><button class="tab" data-filter="Goalkeeper" role="tab" aria-selected="false">Goalkeepers</button><button class="tab" data-filter="Defender" role="tab" aria-selected="false">Defenders</button><button class="tab" data-filter="Midfielder" role="tab" aria-selected="false">Midfielders</button><button class="tab" data-filter="Forward" role="tab" aria-selected="false">Forwards</button>
+  </div>
+  <div class="player-grid" id="playerGrid" style="margin-top:18px"></div>
+  <p class="squad-note">Squad information checked against Manchester City's official players page on 11 December 2026. Shirt numbers and positions can change.</p>
+ </div>
+</section>
+<section class="section" id="latest">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Around the Etihad</div><h2>City latest</h2></div><p>Official club stories and match information — open the source for the full article.</p></div>
+  <div class="news-grid">
+   <article class="news-card feature"><div class="type">First team · 2026 / 27</div><h3>The new City squad — together for the season</h3><p>Meet the group led by Enzo Maresca in the official 2026/27 team photograph.</p><a href="https://www.mancity.com/news/mens/manchester-city-squad-photo-202627-63930420" target="_blank" rel="noreferrer">Read the story ↗</a></article>
+   <article class="news-card"><div class="type">Match preview · Premier League</div><h3>City v Chelsea: everything to know</h3><p>Kick-off, venue and matchday coverage ahead of Saturday's meeting at the Etihad.</p><a href="https://beta.mancity.com/news/mens/city-v-chelsea-match-preview-pl-12-dec-63932350" target="_blank" rel="noreferrer">Match preview ↗</a></article>
+   <article class="news-card"><div class="type">Follow the club</div><h3>Every moment. Every angle.</h3><p>Keep up with the official team news, videos, match reports and highlights.</p><a href="https://www.mancity.com/news" target="_blank" rel="noreferrer">Official City news ↗</a></article>
+  </div>
+ </div>
+</section>
+<section class="section about" id="club">
+ <div class="wrap about-layout">
+  <div><div class="eyebrow">Proud of our roots</div><h2>Manchester.<br>Made of blue.</h2></div>
+  <div><p>Manchester City was founded in 1880 as St. Mark's and became Manchester City in 1894. From the Etihad to every corner of the world, the club's story is built on generations of supporters, unforgettable teams and football that brings people together.</p>
+   <div class="statline"><div class="stat"><strong>1880</strong><span>Founded</span></div><div class="stat"><strong>1894</strong><span>City name adopted</span></div><div class="stat"><strong>Etihad</strong><span>Home stadium</span></div></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><div class="footer-row"><div class="foot-brand">CITYZENS · MANCHESTER IS BLUE</div><div class="footer-links"><a href="https://www.mancity.com/" target="_blank" rel="noreferrer">Official website ↗</a><a href="https://www.mancity.com/fixtures/mens" target="_blank" rel="noreferrer">Fixtures ↗</a><a href="https://www.mancity.com/players" target="_blank" rel="noreferrer">Players ↗</a></div></div><p class="disclaimer">Independent, unofficial supporter project. Not affiliated with, endorsed by, or operated by Manchester City Football Club. Club names, player names and the linked team photograph belong to their respective owners; the photograph is served from Manchester City's official website.</p></div></footer>
+<script>
+const players=[
+ ["1","Gianluigi Donnarumma","Goalkeeper"],["13","Marcus Bettinelli","Goalkeeper"],["28","Gerónimo Rulli","Goalkeeper"],
+ ["3","Rúben Dias","Defender"],["6","Marc Guéhi","Defender"],["21","Rayan Aït-Nouri","Defender"],["22","Vitor Reis","Defender"],["24","Joško Gvardiol","Defender"],["27","Matheus Nunes","Defender"],["45","Abdukodir Khusanov","Defender"],["61","Kaden Braithwaite","Defender"],["82","Rico Lewis","Defender"],
+ ["5","Elliot Anderson","Midfielder"],["8","Mateo Kovačić","Midfielder"],["10","Rayan Cherki","Midfielder"],["17","Enzo Fernández","Midfielder"],["32","Ayyoub Bouaddi","Midfielder"],["33","Nico O’Reilly","Midfielder"],["47","Phil Foden","Midfielder"],["75","Floyd Samba","Midfielder"],
+ ["7","Iliman Ndiaye","Forward"],["9","Erling Haaland","Forward"],["11","Jérémy Doku","Forward"],["37","Allan","Forward"],["42","Antoine Semenyo","Forward"],["56","Ryan McAidoo","Forward"]
+];
+const grid=document.getElementById('playerGrid');
+function renderPlayers(filter){
+ const shown=players.filter(function(p){return filter==='All'||p[2]===filter});
+ grid.innerHTML=shown.map(function(p){return '<article class="player" data-number="'+p[0]+'"><div class="pos">'+p[2]+'</div><h3>'+p[1]+'</h3><small>Squad number '+p[0]+'</small></article>'}).join('');
+}
+renderPlayers('All');
+document.querySelectorAll('.tab').forEach(function(btn){btn.addEventListener('click',function(){
+ document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false')});
+ btn.classList.add('active');btn.setAttribute('aria-selected','true');renderPlayers(btn.dataset.filter);
+})});
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',function(){const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});
+nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')})});
+</script>
+</body>
+</html>
